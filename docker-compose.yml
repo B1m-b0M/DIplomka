@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  video-generator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: video-generator
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY}
+      ELEVENLABS_VOICE_ID: ${ELEVENLABS_VOICE_ID}
+      STABILITY_API_KEY: ${STABILITY_API_KEY}
+      OUTPUT_DIR: /app/output
+      RUST_LOG: info
+    volumes:
+      - ./output:/app/output
+      - ./tmp:/app/tmp
+    # Комівід вихідного файлу приклад:
+    # command: --file /app/example_input.txt --output /app/output/result.mp4
+    # або текстового вхіду:
+    # command: --input "Ваш текст тут" --output /app/output/result.mp4
+
+# Использование:
+# docker-compose up
+# або з параметрами:
+# docker-compose run --rm video-generator --input "Your text here"

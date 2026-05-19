@@ -1,0 +1,27 @@
+# Rust
+/target
+*.pdb
+Cargo.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+
+# Output files
+/output
+/tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.project
+.settings/

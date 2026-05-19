@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "build": "cargo build --release",
+    "test": "cargo test",
+    "check": "cargo check",
+    "lint": "cargo clippy",
+    "format": "cargo fmt",
+    "doc": "cargo doc --open",
+    "run_example": "cargo run --release -- --input 'Ранок у горах. Сонце встає. Птахи співають.'",
+    "run_file": "cargo run --release -- --file ./example_input.txt"
+  }
+}
